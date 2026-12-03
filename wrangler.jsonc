@@ -1,0 +1,6 @@
+// Used when you move to Cloudflare: yarn build && npx wrangler deploy
+{
+  "name": "comment-exporter-website",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./out", "html_handling": "force-trailing-slash", "not_found_handling": "404-page" }
+}
