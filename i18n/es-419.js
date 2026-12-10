@@ -1,38 +1,24 @@
 import es from "./es";
 
-// Latin American Spanish: only the wording that differs from Spain.
+// Latin American Spanish: the Spanish text with the wording that differs from Spain.
+const swaps = [
+  ["vídeos", "videos"], ["vídeo", "video"], ["Vídeo", "Video"], ["ordenador", "computadora"],
+  ["me gusta", "likes"], ["icono", "ícono"],
+];
+const lat = (v) =>
+  typeof v === "string"
+    ? swaps.reduce((s, [a, b]) => s.replaceAll(a, b), v)
+    : Array.isArray(v)
+    ? v.map(lat)
+    : v && typeof v === "object"
+    ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, lat(x)]))
+    : v;
+
 const dict = {
-  ...es,
-  metaTitle: "Descargar comentarios de YouTube a CSV – Gratis",
-  metaDesc: "Exporta comentarios y respuestas de YouTube a CSV con autores, likes y tiempos. Extensión de Chrome gratis y sin registro.",
-  heroSub: "Una extensión gratuita de Chrome que descarga los comentarios y respuestas de un video en una hoja de cálculo para Excel o Google Sheets.",
+  ...lat(es),
+  metaTitle: "Exportar comentarios y chat en vivo de YouTube – CSV, Excel",
+  metaDesc: "Extensión gratuita de Chrome: exporta comentarios, respuestas, publicaciones de la comunidad y chat en vivo de YouTube a CSV, Excel, JSON, HTML o TXT. Sin registro.",
   cta: "Agregar a Chrome",
   badges: ["Gratis", "Sin iniciar sesión", "Funciona en tu navegador"],
-  shotAlt: ["Tabla de comentarios de YouTube exportados con búsqueda y filtros", "Formulario de exportación para un enlace de video", "Progreso en vivo mientras se recopilan los comentarios"],
-  steps: [
-    ["Abre un video", "Haz clic en «Export comments» junto al número de comentarios, o en el ícono de la barra, y pega el enlace."],
-    ["Inicia la exportación", "Elige si quieres incluir respuestas y sigue el progreso en vivo."],
-    ["Descarga el CSV", "Busca, filtra y ordena los resultados y haz clic en «Export CSV»."],
-  ],
-  features: [
-    ["Comentarios y respuestas", "Recopila los comentarios principales junto con sus hilos de respuestas."],
-    ["Datos útiles", "Autor, canal, texto, likes, respuestas, fecha y si es el propietario o un miembro."],
-    ["Búsqueda y filtros", "Encuentra comentarios por texto o autor y ordena por likes o respuestas."],
-    es.features[3],
-    es.features[4],
-    es.features[5],
-  ],
-  faq: [
-    es.faq[0],
-    es.faq[1],
-    es.faq[2],
-    ["¿Puedo abrir el archivo en Excel o Google Sheets?", "Sí. El CSV está en UTF-8. Ábrelo en Excel o impórtalo en Google Sheets."],
-    es.faq[4],
-  ],
-  privacy: {
-    ...es.privacy,
-    intro: "Comment Exporter for YouTube es una extensión de Chrome que exporta los comentarios de un video de YouTube a un archivo CSV.",
-    sections: es.privacy.sections.map(([h, p]) => [h, p.replaceAll("vídeo", "video").replaceAll("me gusta", "likes").replaceAll("ordenador", "computadora")]),
-  },
 };
 export default dict;
