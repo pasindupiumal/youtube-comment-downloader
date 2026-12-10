@@ -18,7 +18,10 @@ export default function Home({ code }) {
       description: t.metaDesc, url: site.url + path(code, "home"), inLanguage: getLocale(code).hreflang,
       applicationCategory: "BrowserApplication", operatingSystem: "Chrome",
       offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-      screenshot: `${site.url}/screenshots/results.png`,
+      softwareVersion: site.version,
+      downloadUrl: site.storeUrl, installUrl: site.storeUrl,
+      screenshot: [`${site.url}/screenshots/results.png`, `${site.url}/screenshots/livechat.png`],
+      featureList: t.news.map(([h]) => h),
     },
     {
       "@context": "https://schema.org", "@type": "FAQPage",
@@ -34,6 +37,11 @@ export default function Home({ code }) {
         <Cta t={t} />
         <ul className="chips">{t.badges.map((b) => <li key={b}>{b}</li>)}</ul>
         <img className="shot" src="/screenshots/results.png" alt={t.shotAlt[0]} width="1280" height="800" />
+      </section>
+      <section id="new">
+        <h2>{t.newTitle}</h2>
+        <ul className="grid four">{t.news.map(([h, p]) => <li key={h} className="card"><h3>{h}</h3><p>{p}</p></li>)}</ul>
+        <img className="shot mt" src="/screenshots/livechat.png" alt={t.shotAlt[3]} width="1280" height="800" loading="lazy" />
       </section>
       <section id="how">
         <h2>{t.stepsTitle}</h2>

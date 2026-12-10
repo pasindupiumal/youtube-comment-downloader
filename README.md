@@ -11,7 +11,7 @@ Next.js static site: homepage and privacy policy in 10 languages (same set as th
 | Variable | Purpose |
 |---|---|
 | NEXT_PUBLIC_CONTACT_EMAIL | Public support email on the footer and privacy policy |
-| NEXT_PUBLIC_STORE_URL | Web Store link; until set, the button says "Coming soon" |
+| NEXT_PUBLIC_STORE_URL | Optional override of the Web Store link (default is set in `site.config.js`) |
 | NEXT_PUBLIC_SITE_URL | Canonical address. Optional on Vercel, required elsewhere |
 
 Values are baked in at build time, so redeploy after changing them.
@@ -32,5 +32,6 @@ Values are baked in at build time, so redeploy after changing them.
 - Privacy policy: https://<domain>/privacy/
 
 ## Editing content
+The extension's Web Store listing is linked from `site.config.js` (`storeUrl`); bump `version` there on each release.
 Text lives in `i18n/<language>.js`. If the privacy policy changes, update every language
 and `privacyUpdated` in `site.config.js`.
